@@ -69,6 +69,16 @@ Every third mechanism activation reverses the direction of adjacent conveyors. I
 - Verify that the stability and score displays update.
 - Test the restart button during gameplay.
 - Check the win and lose conditions.
+
+## Browser Compatibility
+
+- The game uses HTML5 Canvas for rendering.
+- JavaScript must be enabled in the browser.
+- Use a modern web browser with HTML5 Canvas support.
+- Keep the browser updated for better performance.
+- Open the index.html file to launch the game.
+- Use a desktop browser for the best keyboard-control experience.
+
 ## Game Levels
 
 ### Level 1 – Blacksmith Training Room
