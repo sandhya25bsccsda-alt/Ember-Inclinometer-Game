@@ -84,7 +84,7 @@ let keyRight = false;
 let drafts = [];
 let particles = [];
 
-let loadX = 0;
+let loadX = 245;
 let loadY = 0;
 
 let level = levels[levelIndex];
@@ -723,7 +723,7 @@ function drawInclinometer() {
 // ==========================================
 
 function drawLoad() {
-    const x = 245 + (gradedLoads % 5) * 95;
+    const x = loadX || (245 + (gradedLoads % 5) * 95);
     const y = 380 - (gradedLoads % 2) * 20;
 
     // Load crate
