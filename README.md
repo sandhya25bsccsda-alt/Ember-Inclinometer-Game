@@ -40,6 +40,15 @@ Every third mechanism activation reverses the direction of adjacent conveyors. I
 - Watch conveyor directions after every third activation.
 - Time your actions carefully when charcoal drafts are active.
 - Maintain stability to complete each level successfully.
+
+## Inclinometer Mechanism
+
+- The inclinometer is the main balancing system in the game.
+- It uses two nodes to control the balancing mechanism.
+- Players adjust the tilt using keyboard or on-screen controls.
+- The mechanism responds to left and right movements.
+- Activating the mechanism helps transport loads across switchbacks.
+- Incorrect balancing can reduce stability and cause loads to tip.
 ## Game Levels
 
 ### Level 1 – Blacksmith Training Room
