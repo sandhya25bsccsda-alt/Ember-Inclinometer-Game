@@ -1,6 +1,5 @@
 
 "use strict";
-
 // ==========================================
 // G1443 - EMBER INCLINOMETER
 // Three-Level Adventure Game
