@@ -22,6 +22,15 @@ Every third mechanism activation reverses the direction of adjacent conveyors. I
 - Watch out for moving charcoal drafts.
 - Survive conveyor direction reversals.
 
+## Gameplay Flow
+
+1. Start the game from the main screen.
+2. Select the current level and understand its challenge.
+3. Use the tilt controls to balance the inclinometer.
+4. Activate the mechanism when the balance is suitable.
+5. Monitor the load movement and stability percentage.
+6. Continue grading loads until the level objective is completed.
+7. Progress through all three levels to finish the adventure.
 ## Game Levels
 
 ### Level 1 – Blacksmith Training Room
