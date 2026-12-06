@@ -31,6 +31,15 @@ Every third mechanism activation reverses the direction of adjacent conveyors. I
 5. Monitor the load movement and stability percentage.
 6. Continue grading loads until the level objective is completed.
 7. Progress through all three levels to finish the adventure.
+
+## Balancing Strategy
+
+- Make small tilt adjustments instead of sudden movements.
+- Observe the stability percentage before activating the mechanism.
+- Keep the plumb-bobs balanced to prevent loads from tipping.
+- Watch conveyor directions after every third activation.
+- Time your actions carefully when charcoal drafts are active.
+- Maintain stability to complete each level successfully.
 ## Game Levels
 
 ### Level 1 – Blacksmith Training Room
