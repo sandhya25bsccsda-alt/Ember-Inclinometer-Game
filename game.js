@@ -564,7 +564,7 @@ function drawBackground() {
 // SWITCHBACK CONVEYORS
 // ==========================================
 
-function drawConveyors() {
+for (let x = belt.x + 10; x < belt.x + belt.w; x += 35) {     ctx.beginPath();     ctx.arc(x, belt.y + 12, 7, 0, Math.PI * 2);     ctx.fill(); }
     const belts = [
         { x: 160, y: 445, w: 280 },
         { x: 560, y: 445, w: 280 }
