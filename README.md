@@ -58,6 +58,17 @@ Every third mechanism activation reverses the direction of adjacent conveyors. I
 - Prepare for conveyor direction changes after every third activation.
 - Reach Level 3 to face faster hazards and harder balancing challenges.
 - Complete all three levels to win the game.
+
+  ## Testing Checklist
+
+- Check whether the game starts correctly.
+- Verify that all three levels can be accessed.
+- Test the left and right keyboard controls.
+- Test the on-screen control buttons.
+- Check whether the activate button works correctly.
+- Verify that the stability and score displays update.
+- Test the restart button during gameplay.
+- Check the win and lose conditions.
 ## Game Levels
 
 ### Level 1 – Blacksmith Training Room
