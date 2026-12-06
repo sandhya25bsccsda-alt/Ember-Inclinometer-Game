@@ -49,6 +49,15 @@ Every third mechanism activation reverses the direction of adjacent conveyors. I
 - The mechanism responds to left and right movements.
 - Activating the mechanism helps transport loads across switchbacks.
 - Incorrect balancing can reduce stability and cause loads to tip.
+
+## Level Progression Guide
+
+- Start with Level 1 to learn the basic balancing controls.
+- Complete the introductory challenges to understand the mechanism.
+- Move to Level 2, where moving charcoal drafts add difficulty.
+- Prepare for conveyor direction changes after every third activation.
+- Reach Level 3 to face faster hazards and harder balancing challenges.
+- Complete all three levels to win the game.
 ## Game Levels
 
 ### Level 1 – Blacksmith Training Room
