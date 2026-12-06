@@ -70,13 +70,19 @@
     <section class="mechanism-panel">
         <h2>INCLINOMETER CONTROLS</h2>
 
-        <div class="control-buttons">
-            <button id="leftBtn" type="button">◀ TILT LEFT</button>
-            <button id="activateBtn" type="button">
-                ACTIVATE MECHANISM
-            </button>
-            <button id="rightBtn" type="button">TILT RIGHT ▶</button>
-        </div>
+        <div class="control-buttons" role="group" aria-label="Inclinometer control buttons">
+    <button id="leftBtn" type="button" aria-label="Tilt inclinometer left">
+        ◀ TILT LEFT
+    </button>
+
+    <button id="activateBtn" type="button" aria-label="Activate inclinometer mechanism">
+        ACTIVATE MECHANISM
+    </button>
+
+    <button id="rightBtn" type="button" aria-label="Tilt inclinometer right">
+        TILT RIGHT ▶
+    </button>
+</div>
 
         <p id="conveyorDisplay">Conveyor: Normal Direction</p>
         <p id="draftDisplay">Charcoal Draft: Inactive</p>
