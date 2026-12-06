@@ -218,7 +218,7 @@ function updateParticles() {
 // Commit 4: Improved Keyboard Controls
 // ==========================================
 
-function changeTilt(amount) {
+function changeTilt(amount) {     const maxTilt = 20;     const sensitivity = 0.75;      const newTilt = tilt + (amount * sensitivity);      tilt = Math.max(         -maxTilt,         Math.min(maxTilt, newTilt)     ); } {
     if (status !== "playing") return;
 
     tilt = clamp(tilt + amount, -20, 20);
