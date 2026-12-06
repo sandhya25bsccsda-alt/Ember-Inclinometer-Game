@@ -79,6 +79,15 @@ Every third mechanism activation reverses the direction of adjacent conveyors. I
 - Open the index.html file to launch the game.
 - Use a desktop browser for the best keyboard-control experience.
 
+## Troubleshooting
+
+- If the game does not start, refresh the browser page.
+- Make sure JavaScript is enabled in the browser.
+- Check that all project files are uploaded correctly.
+- Ensure that index.html is linked to style.css and game.js.
+- If keyboard controls do not respond, click the game area and try again.
+- Restart the level if the game becomes unresponsive.
+  
 ## Game Levels
 
 ### Level 1 – Blacksmith Training Room
