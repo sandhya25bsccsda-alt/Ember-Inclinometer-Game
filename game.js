@@ -1,9 +1,9 @@
 
 "use strict";
+
 // ==========================================
 // G1443 - EMBER INCLINOMETER
 // Three-Level Adventure Game
-// Commit 4: Improved Keyboard Controls
 // ==========================================
 
 const canvas = document.getElementById("gameCanvas");
@@ -118,9 +118,12 @@ function createDrafts() {
     drafts = [];
 
     for (let i = 0; i < level.draftCount; i++) {
+        const startY = random(240, 440);
+
         drafts.push({
             x: random(180, 820),
-            y: random(240, 440),
+            y: startY,
+            baseY: startY,
             radius: random(22, 34),
             speed: level.draftSpeed * (i % 2 === 0 ? 1 : -1),
             phase: random(0, Math.PI * 2)
@@ -137,7 +140,7 @@ function startLevel(index) {
     activationCount = 0;
     tilt = 0;
     conveyorDirection = 1;
-    loadX = 0;
+    loadX = 245;
 
     keyLeft = false;
     keyRight = false;
@@ -215,13 +218,21 @@ function updateParticles() {
 
 // ==========================================
 // INCLINOMETER CONTROLS
-// Commit 4: Improved Keyboard Controls
 // ==========================================
 
-function changeTilt(amount) {     const maxTilt = 20;     const sensitivity = 0.75;      const newTilt = tilt + (amount * sensitivity);      tilt = Math.max(         -maxTilt,         Math.min(maxTilt, newTilt)     ); } {
+function changeTilt(amount) {
     if (status !== "playing") return;
 
-    tilt = clamp(tilt + amount, -20, 20);
+    const maxTilt = 20;
+    const sensitivity = 0.75;
+
+    const newTilt = tilt + (amount * sensitivity);
+
+    tilt = Math.max(
+        -maxTilt,
+        Math.min(maxTilt, newTilt)
+    );
+
     updateHUD();
 }
 
@@ -250,7 +261,6 @@ document.addEventListener("keydown", event => {
 
     if (status !== "playing") return;
 
-    // Move inclinometer left
     if (
         event.code === "ArrowLeft" ||
         event.code === "KeyA"
@@ -258,7 +268,6 @@ document.addEventListener("keydown", event => {
         keyLeft = true;
     }
 
-    // Move inclinometer right
     if (
         event.code === "ArrowRight" ||
         event.code === "KeyD"
@@ -266,7 +275,6 @@ document.addEventListener("keydown", event => {
         keyRight = true;
     }
 
-    // Activate mechanism once per key press
     if (event.code === "Space" && !event.repeat) {
         activateMechanism();
     }
@@ -489,9 +497,9 @@ function updateDrafts() {
     drafts.forEach(draft => {
         draft.x += draft.speed;
 
-        draft.y += Math.sin(
+        draft.y = draft.baseY + Math.sin(
             animationTime * 0.002 + draft.phase
-        ) * 0.6;
+        ) * 18;
 
         if (draft.x > 900 || draft.x < 100) {
             draft.speed *= -1;
@@ -564,7 +572,7 @@ function drawBackground() {
 // SWITCHBACK CONVEYORS
 // ==========================================
 
-for (let x = belt.x + 10; x < belt.x + belt.w; x += 35) {     ctx.beginPath();     ctx.arc(x, belt.y + 12, 7, 0, Math.PI * 2);     ctx.fill(); }
+function drawConveyors() {
     const belts = [
         { x: 160, y: 445, w: 280 },
         { x: 560, y: 445, w: 280 }
@@ -579,7 +587,14 @@ for (let x = belt.x + 10; x < belt.x + belt.w; x += 35) {     ctx.beginPath();  
 
         ctx.fillStyle = "#211a15";
 
-        for (let x = belt.x + 10; x < belt.x + belt.w; x += 35) {
+        const offset =
+            (animationTime * 0.05 * conveyorDirection) % 35;
+
+        for (
+            let x = belt.x - 35 + offset;
+            x < belt.x + belt.w;
+            x += 35
+        ) {
             ctx.beginPath();
             ctx.arc(x, belt.y + 12, 7, 0, Math.PI * 2);
             ctx.fill();
@@ -589,7 +604,6 @@ for (let x = belt.x + 10; x < belt.x + belt.w; x += 35) {     ctx.beginPath();  
         ctx.font = "bold 17px Arial";
 
         const arrow = conveyorDirection === 1 ? "▶" : "◀";
-
         ctx.fillText(arrow, belt.x + 120, belt.y + 19);
     });
 
@@ -723,7 +737,7 @@ function drawInclinometer() {
 // ==========================================
 
 function drawLoad() {
-    const x = loadX || (245 + (gradedLoads % 5) * 95);
+    const x = loadX;
     const y = 380 - (gradedLoads % 2) * 20;
 
     // Load crate
@@ -916,7 +930,6 @@ restartBtn.addEventListener("click", () => {
         score = 0;
         startLevel(0);
     } else {
-        score = Math.max(0, score);
         startLevel(levelIndex);
     }
 });
@@ -941,4 +954,3 @@ function initializeGame() {
 }
 
 initializeGame();
-
