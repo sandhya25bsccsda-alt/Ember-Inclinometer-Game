@@ -87,7 +87,16 @@ Every third mechanism activation reverses the direction of adjacent conveyors. I
 - Ensure that index.html is linked to style.css and game.js.
 - If keyboard controls do not respond, click the game area and try again.
 - Restart the level if the game becomes unresponsive.
-  
+
+  ## Project Setup
+
+1. Download or clone the project repository.
+2. Extract the project files if downloaded as a ZIP file.
+3. Open the Ember-Inclinometer folder.
+4. Make sure index.html, style.css, and game.js are in the same folder.
+5. Open index.html using a supported web browser.
+6. The game will load in the browser window.
+
 ## Game Levels
 
 ### Level 1 – Blacksmith Training Room
