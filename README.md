@@ -97,6 +97,15 @@ Every third mechanism activation reverses the direction of adjacent conveyors. I
 5. Open index.html using a supported web browser.
 6. The game will load in the browser window.
 
+## Future Improvements
+
+- Add more adventure levels with new challenges.
+- Introduce additional blacksmith room environments.
+- Improve visual effects for conveyor movements.
+- Add more interactive gameplay elements.
+- Enhance animations for the inclinometer mechanism.
+- Provide additional sound effects for game actions.
+
 ## Game Levels
 
 ### Level 1 – Blacksmith Training Room
