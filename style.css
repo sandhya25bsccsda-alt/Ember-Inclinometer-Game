@@ -1,17 +1,38 @@
 
+/* =====================================
+   EMBER INCLINOMETER - GAME DESIGN
+   Commit 3: Visual Design Enhancement
+===================================== */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+:root {
+    --background: #100b08;
+    --panel: #20140f;
+    --panel-light: #2d1d15;
+    --orange: #ff922e;
+    --gold: #ffc078;
+    --text: #f8e9d5;
+    --muted: #c4ad98;
+    --border: #784323;
+    --red: #d94b25;
+}
+
 body {
     min-height: 100vh;
-    background: #100d0b;
-    color: #f8e9d5;
+    background:
+        radial-gradient(ellipse at top, #382015 0%, transparent 55%),
+        linear-gradient(135deg, #100b08, #1a100c 55%, #0d0907);
+    color: var(--text);
     font-family: Arial, Helvetica, sans-serif;
-    padding: 25px 15px;
+    padding: 30px 15px;
 }
+
+/* MAIN CONTAINER */
 
 .game-container {
     width: 100%;
@@ -19,73 +40,97 @@ body {
     margin: auto;
 }
 
+/* GAME HEADER */
+
 .game-header {
     text-align: center;
-    margin-bottom: 25px;
+    margin-bottom: 30px;
 }
 
 .game-code {
-    color: #f0a04b;
+    color: var(--gold);
     font-size: 13px;
     font-weight: bold;
-    letter-spacing: 3px;
-    margin-bottom: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
 }
 
 .game-header h1 {
-    color: #ff9b42;
-    font-size: clamp(28px, 5vw, 48px);
+    color: var(--orange);
+    font-size: clamp(28px, 5vw, 50px);
     letter-spacing: 3px;
-    text-shadow: 0 0 18px #9c451e;
+    text-shadow:
+        0 0 10px #ff6a1a,
+        0 0 25px #a83b12;
+    margin-bottom: 10px;
 }
 
 .subtitle {
-    color: #c4b4a3;
+    color: var(--muted);
     margin-top: 12px;
     font-size: 15px;
-    line-height: 1.6;
+    line-height: 1.7;
 }
+
+/* GAME HUD */
 
 .hud {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    gap: 10px;
-    margin-bottom: 15px;
+    gap: 12px;
+    margin-bottom: 18px;
 }
 
 .hud-item {
-    background: #241b16;
-    border: 1px solid #69432c;
-    border-radius: 9px;
-    padding: 15px 8px;
+    background: linear-gradient(145deg, #382319, #1d130e);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 17px 8px;
     text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    transition: border-color 0.25s, transform 0.25s;
+}
+
+.hud-item:hover {
+    border-color: var(--orange);
+    transform: translateY(-3px);
 }
 
 .hud-item span {
     display: block;
-    color: #bba18a;
+    color: var(--muted);
     font-size: 11px;
-    letter-spacing: 1px;
-    margin-bottom: 8px;
+    letter-spacing: 1.5px;
+    margin-bottom: 9px;
+    text-transform: uppercase;
 }
 
 .hud-item strong {
-    color: #ffb15d;
-    font-size: 20px;
+    color: var(--gold);
+    font-size: 21px;
+    text-shadow: 0 0 8px rgba(255, 146, 46, 0.3);
 }
 
+/* GAME PANEL */
+
 .game-panel {
-    background: #1c1511;
-    border: 1px solid #69432c;
-    border-radius: 12px;
-    padding: 12px;
+    background: linear-gradient(145deg, #281a13, #17100c);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 190, 120, 0.08);
 }
 
 .canvas-wrapper {
     width: 100%;
     overflow: hidden;
-    border-radius: 8px;
+    border-radius: 10px;
     background: #17110e;
+    border: 1px solid #58321e;
+    box-shadow: 0 0 20px rgba(255, 105, 20, 0.12);
 }
 
 #gameCanvas {
@@ -94,139 +139,216 @@ body {
     height: auto;
 }
 
+/* GAME MESSAGE */
+
 .game-message {
     text-align: center;
-    padding: 18px 10px 10px;
+    padding: 20px 10px 12px;
 }
 
 .game-message h2 {
-    color: #ffad58;
-    font-size: 20px;
-    margin-bottom: 8px;
+    color: var(--orange);
+    font-size: 22px;
+    margin-bottom: 10px;
 }
 
 .game-message p {
     color: #d0bdab;
-    line-height: 1.6;
+    line-height: 1.7;
     font-size: 14px;
 }
 
+/* MECHANISM PANEL */
+
 .mechanism-panel {
-    margin-top: 18px;
-    background: #241b16;
-    border: 1px solid #69432c;
-    border-radius: 10px;
-    padding: 20px;
+    margin-top: 20px;
+    background: linear-gradient(145deg, #302016, #1c120d);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 24px 20px;
     text-align: center;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
 }
 
 .mechanism-panel h2,
 .instructions h2 {
-    color: #ffad58;
-    font-size: 18px;
-    margin-bottom: 18px;
-    letter-spacing: 1px;
+    color: var(--orange);
+    font-size: 19px;
+    margin-bottom: 20px;
+    letter-spacing: 1.5px;
 }
+
+/* CONTROL BUTTONS */
 
 .control-buttons {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 14px;
 }
 
 button {
-    border: none;
-    border-radius: 7px;
-    padding: 13px 20px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    padding: 14px 22px;
     font-weight: bold;
     font-size: 13px;
+    letter-spacing: 0.5px;
     cursor: pointer;
-    transition: 0.2s ease;
+    transition: all 0.25s ease;
 }
 
 button:hover {
-    transform: translateY(-2px);
-    filter: brightness(1.15);
+    transform: translateY(-3px);
+    filter: brightness(1.2);
+    box-shadow: 0 6px 16px rgba(255, 119, 35, 0.2);
 }
 
 button:active {
-    transform: scale(0.97);
+    transform: scale(0.96);
+}
+
+button:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
 }
 
 .control-buttons button {
-    background: #8e4a25;
+    background: linear-gradient(135deg, #a95a2b, #713719);
     color: white;
+    border-color: #c27642;
 }
 
 #activateBtn {
-    background: #e77c27;
-    color: #1b1008;
+    background: linear-gradient(135deg, #ffad4d, #e66a1b);
+    color: #211006;
     min-width: 200px;
+    border-color: #ffc078;
+    box-shadow: 0 4px 14px rgba(255, 119, 35, 0.18);
 }
+
+/* CONVEYOR AND DRAFT STATUS */
 
 #conveyorDisplay,
 #draftDisplay {
-    color: #d5bda5;
-    margin-top: 14px;
-    font-size: 13px;
+    color: #e0c4a8;
+    margin-top: 15px;
+    font-size: 14px;
+    line-height: 1.5;
 }
+
+/* ACTION BUTTONS */
 
 .action-buttons {
     display: flex;
     justify-content: center;
     gap: 15px;
-    margin: 20px 0;
+    margin: 22px 0;
     flex-wrap: wrap;
 }
 
 .start-btn,
 #startBtn {
-    background: #e77c27;
+    background: linear-gradient(135deg, #ffae4c, #e66b20);
     color: #1b1008;
-    min-width: 160px;
+    min-width: 170px;
+    border-color: #ffc078;
 }
 
 #restartBtn {
-    background: #493326;
+    background: linear-gradient(135deg, #513727, #302016);
     color: #ffe0c0;
     border: 1px solid #a36a43;
+    min-width: 160px;
 }
 
+/* INSTRUCTIONS */
+
 .instructions {
-    background: #1c1511;
-    border: 1px solid #493326;
-    border-radius: 10px;
-    padding: 22px;
-    margin-top: 15px;
+    background: linear-gradient(145deg, #251811, #17100c);
+    border: 1px solid #654027;
+    border-radius: 13px;
+    padding: 25px;
+    margin-top: 18px;
+    box-shadow: 0 7px 20px rgba(0, 0, 0, 0.25);
+}
+
+.instructions h2 {
+    border-bottom: 1px solid #654027;
+    padding-bottom: 13px;
+}
+
+.instructions h3 {
+    color: var(--gold);
+    font-size: 15px;
+    margin: 20px 0 12px;
+    letter-spacing: 1px;
+}
+
+.instructions p {
+    color: #d2c0ad;
+    line-height: 1.7;
+    font-size: 14px;
+    margin: 12px 0;
 }
 
 .instructions ul {
-    padding-left: 22px;
+    padding-left: 23px;
 }
 
 .instructions li {
     color: #d2c0ad;
-    margin: 10px 0;
-    line-height: 1.5;
+    margin: 11px 0;
+    line-height: 1.6;
     font-size: 14px;
 }
 
+.instructions strong {
+    color: var(--gold);
+}
+
+/* FOOTER */
+
 footer {
     text-align: center;
-    color: #907968;
+    color: #a58a74;
     font-size: 12px;
-    margin-top: 25px;
-    letter-spacing: 1px;
+    margin-top: 30px;
+    letter-spacing: 1.5px;
+    line-height: 1.7;
+    padding: 15px 5px;
+    border-top: 1px solid #39251a;
 }
+
+/* RESPONSIVE DESIGN */
 
 @media (max-width: 700px) {
     body {
-        padding: 15px 8px;
+        padding: 18px 9px;
+    }
+
+    .game-header {
+        margin-bottom: 20px;
+    }
+
+    .game-header h1 {
+        letter-spacing: 1.5px;
     }
 
     .hud {
         grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .hud-item {
+        padding: 14px 6px;
     }
 
     .hud-item:last-child {
@@ -241,11 +363,45 @@ footer {
         width: 100%;
     }
 
+    #activateBtn {
+        min-width: 100%;
+    }
+
     .game-panel {
-        padding: 6px;
+        padding: 7px;
     }
 
     .game-message h2 {
+        font-size: 18px;
+    }
+
+    .mechanism-panel {
+        padding: 18px 12px;
+    }
+
+    .instructions {
+        padding: 18px;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+    }
+
+    .action-buttons button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 380px) {
+    .hud-item strong {
         font-size: 17px;
+    }
+
+    .game-code {
+        letter-spacing: 2px;
+    }
+
+    .instructions li {
+        font-size: 13px;
     }
 }
