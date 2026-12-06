@@ -4,6 +4,7 @@
 // ==========================================
 // G1443 - EMBER INCLINOMETER
 // Three-Level Adventure Game
+// Commit 4: Improved Keyboard Controls
 // ==========================================
 
 const canvas = document.getElementById("gameCanvas");
@@ -139,6 +140,9 @@ function startLevel(index) {
     conveyorDirection = 1;
     loadX = 0;
 
+    keyLeft = false;
+    keyRight = false;
+
     status = "playing";
 
     createDrafts();
@@ -212,6 +216,7 @@ function updateParticles() {
 
 // ==========================================
 // INCLINOMETER CONTROLS
+// Commit 4: Improved Keyboard Controls
 // ==========================================
 
 function changeTilt(amount) {
@@ -221,6 +226,7 @@ function changeTilt(amount) {
     updateHUD();
 }
 
+// Button controls
 leftBtn.addEventListener("click", () => {
     changeTilt(-2);
 });
@@ -231,15 +237,21 @@ rightBtn.addEventListener("click", () => {
 
 // Keyboard controls
 document.addEventListener("keydown", event => {
-    if (
-        event.code === "ArrowLeft" ||
-        event.code === "ArrowRight"
-    ) {
+    const controlledKeys = [
+        "ArrowLeft",
+        "ArrowRight",
+        "KeyA",
+        "KeyD",
+        "Space"
+    ];
+
+    if (controlledKeys.includes(event.code)) {
         event.preventDefault();
     }
 
-    if (event.repeat && event.code === "Space") return;
+    if (status !== "playing") return;
 
+    // Move inclinometer left
     if (
         event.code === "ArrowLeft" ||
         event.code === "KeyA"
@@ -247,6 +259,7 @@ document.addEventListener("keydown", event => {
         keyLeft = true;
     }
 
+    // Move inclinometer right
     if (
         event.code === "ArrowRight" ||
         event.code === "KeyD"
@@ -254,12 +267,13 @@ document.addEventListener("keydown", event => {
         keyRight = true;
     }
 
-    if (event.code === "Space") {
-        event.preventDefault();
+    // Activate mechanism once per key press
+    if (event.code === "Space" && !event.repeat) {
         activateMechanism();
     }
 });
 
+// Stop movement when keys are released
 document.addEventListener("keyup", event => {
     if (
         event.code === "ArrowLeft" ||
@@ -276,24 +290,44 @@ document.addEventListener("keyup", event => {
     }
 });
 
+// Stop movement when browser loses focus
 window.addEventListener("blur", () => {
     keyLeft = false;
     keyRight = false;
 });
 
+// Stop movement when page becomes hidden
+document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+        keyLeft = false;
+        keyRight = false;
+    }
+});
+
+// Smooth keyboard movement
 function updateKeyboard() {
     if (status !== "playing") return;
 
-    if (keyLeft) {
-        tilt = clamp(tilt - 0.12, -20, 20);
+    const movementSpeed = 0.12;
+
+    if (keyLeft && !keyRight) {
+        tilt = clamp(
+            tilt - movementSpeed,
+            -20,
+            20
+        );
     }
 
-    if (keyRight) {
-        tilt = clamp(tilt + 0.12, -20, 20);
+    if (keyRight && !keyLeft) {
+        tilt = clamp(
+            tilt + movementSpeed,
+            -20,
+            20
+        );
     }
 }
 
-// Mouse controls: click the left or right inclinometer node
+// Mouse controls
 canvas.addEventListener("click", event => {
     if (status !== "playing") return;
 
@@ -398,6 +432,7 @@ function activateMechanism() {
     updateHUD();
 }
 
+// Activate button
 activateBtn.addEventListener("click", activateMechanism);
 
 // ==========================================
@@ -432,6 +467,9 @@ function checkLose() {
     if (stability <= 0) {
         stability = 0;
         status = "lost";
+
+        keyLeft = false;
+        keyRight = false;
 
         setMessage(
             "MISSION FAILED!",
@@ -904,3 +942,4 @@ function initializeGame() {
 }
 
 initializeGame();
+
